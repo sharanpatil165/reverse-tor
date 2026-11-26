@@ -40,6 +40,9 @@ public class CryptoUtils {
 
     public static String decrypt(String encryptedText, String secretKey) throws Exception {
         byte[] combined = Base64.getDecoder().decode(encryptedText);
+        if (combined.length < GCM_IV_LENGTH + 16) {
+            throw new IllegalArgumentException("Invalid encrypted payload");
+        }
 
         // Extract IV from the first 12 bytes
         byte[] iv = new byte[GCM_IV_LENGTH];
