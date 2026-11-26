@@ -12,7 +12,7 @@ A distributed, zero-knowledge onion routing network built from scratch in Core J
 
 | File | Description |
 |---|---|
-| `CryptoUtils.java` | AES-128-GCM authenticated encryption/decryption utility (random 96-bit IV + 128-bit tag, Base64) |
+| `CryptoUtils.java` | AES-128-GCM authenticated encryption/decryption utility (`SHA-256` key derivation, random 96-bit IV, 128-bit tag, Base64) |
 | `Relaynode.java` | Relay node — decrypts its layer, forwards to next hop, runs vibe checks and penalty bounces |
 | `Sender.java` | CLI sender — wraps a message in 3 AES onion layers and injects into the network |
 | `DashboardServer.java` | HTTP server serving the live UI and accepting telemetry events from relay nodes |
@@ -66,3 +66,6 @@ Sender → [AES Layer 1] → Node 8001 → [AES Layer 2] → Node 8002 → [AES 
 - **Networking:** `java.net` (raw TCP sockets)
 - **Dashboard:** `com.sun.net.httpserver` (embedded HTTP server)
 - **Frontend:** Vanilla HTML/CSS/JS with SVG animations
+
+## License
+Licensed under the [MIT License](LICENSE).
